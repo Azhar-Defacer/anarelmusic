@@ -34,6 +34,9 @@ jobs:
           cp /tmp/scaffold/android/gradle/wrapper/gradle-wrapper.properties android/gradle/wrapper/gradle-wrapper.properties
           cp /tmp/scaffold/android/settings.gradle.kts android/settings.gradle.kts
           cp /tmp/scaffold/android/build.gradle.kts android/build.gradle.kts
+          cp /tmp/scaffold/android/app/build.gradle.kts android/app/build.gradle.kts
+          sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 24/g' android/app/build.gradle.kts
+          sed -i 's/com.anarel.anarel_music/com.anarel.music/g' android/app/build.gradle.kts
           chmod +x android/gradlew
 
       - name: Install dependencies
