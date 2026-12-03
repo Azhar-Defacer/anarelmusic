@@ -479,10 +479,10 @@ class _FullPlayerScreenState extends ConsumerState<FullPlayerScreen>
                       ),
                       IconButton(
                         icon: Icon(
-                          state.repeatMode == RepeatMode.one
+                          state.repeatMode == PlayerRepeatMode.one
                               ? Icons.repeat_one_rounded
                               : Icons.repeat_rounded,
-                          color: state.repeatMode != RepeatMode.off
+                          color: state.repeatMode != PlayerRepeatMode.off
                               ? accent
                               : Colors.white60,
                         ),

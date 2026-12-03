@@ -15,7 +15,7 @@ import '../../data/audio/audio_stream_resolver.dart';
 import '../../data/db/local_database.dart';
 import '../../data/models/music_models.dart';
 
-enum RepeatMode { off, all, one }
+enum PlayerRepeatMode { off, all, one }
 
 class PlayerState {
   final MusicTrack? currentTrack;
@@ -24,7 +24,7 @@ class PlayerState {
   final bool isLoading;
   final Duration position;
   final Duration duration;
-  final RepeatMode repeatMode;
+  final PlayerRepeatMode repeatMode;
   final bool isShuffle;
   final double speed;
   final double pitch;
@@ -44,7 +44,7 @@ class PlayerState {
     this.isLoading = false,
     this.position = Duration.zero,
     this.duration = Duration.zero,
-    this.repeatMode = RepeatMode.off,
+    this.repeatMode = PlayerRepeatMode.off,
     this.isShuffle = false,
     this.speed = 1.0,
     this.pitch = 1.0,
@@ -65,7 +65,7 @@ class PlayerState {
     bool? isLoading,
     Duration? position,
     Duration? duration,
-    RepeatMode? repeatMode,
+    PlayerRepeatMode? repeatMode,
     bool? isShuffle,
     double? speed,
     double? pitch,
@@ -308,13 +308,13 @@ class PlayerController extends StateNotifier<PlayerState> {
   }
 
   void _onTrackCompleted() {
-    if (state.repeatMode == RepeatMode.one) {
+    if (state.repeatMode == PlayerRepeatMode.one) {
       _handler.seek(Duration.zero);
       _handler.play();
       return;
     }
     final idx = state.queue.indexWhere((t) => t.id == state.currentTrack?.id);
-    if (state.repeatMode == RepeatMode.off &&
+    if (state.repeatMode == PlayerRepeatMode.off &&
         !state.isShuffle &&
         idx >= state.queue.length - 1) {
       // Properly stop at end of queue when repeatMode == off
@@ -340,7 +340,8 @@ class PlayerController extends StateNotifier<PlayerState> {
 
   void seekRelative(int deltaSeconds) {
     final nextSec = (state.position.inSeconds + deltaSeconds)
-        .clamp(0, math.max(state.duration.inSeconds, 1));
+        .clamp(0, math.max(state.duration.inSeconds, 1))
+        .toInt();
     seek(Duration(seconds: nextSec));
   }
 
@@ -378,9 +379,9 @@ class PlayerController extends StateNotifier<PlayerState> {
 
   void cycleRepeatMode() {
     final next = switch (state.repeatMode) {
-      RepeatMode.off => RepeatMode.all,
-      RepeatMode.all => RepeatMode.one,
-      RepeatMode.one => RepeatMode.off,
+      PlayerRepeatMode.off => PlayerRepeatMode.all,
+      PlayerRepeatMode.all => PlayerRepeatMode.one,
+      PlayerRepeatMode.one => PlayerRepeatMode.off,
     };
     state = state.copyWith(repeatMode: next);
   }
